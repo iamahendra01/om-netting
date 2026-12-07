@@ -1,0 +1,38 @@
+Naming guide
+  logo-*          : logo
+  hero-*          : home page top banner
+  service-*-ai    : service card pictures (AI-generated, illustrative)
+  work-balcony-*  : real balcony net installations
+  work-mosquito-* : real mosquito net installations
+  video-poster-*  : cover photos of the 3 videos
+
+new name  <-  old (lovable) name
+hero-balcony-with-safety-net.jpg               <- hero-balcony.jpg
+logo-om-netting-solutions.png                  <- om-logo.png
+service-balcony-safety-nets-ai.jpg             <- ai-balcony.jpg
+service-construction-industrial-nets-ai.jpg    <- ai-construction.jpg
+service-cricket-sports-nets-ai.jpg             <- ai-cricket.jpg
+service-invisible-grills-ai.jpg                <- ai-grill.jpg
+service-pigeon-anti-bird-nets-ai.jpg           <- ai-pigeon.jpg
+service-staircase-duct-nets-ai.jpg             <- ai-duct.jpg
+service-terrace-garden-nets-ai.jpg             <- ai-terrace.jpg
+video-poster-1-installation-film.jpg           <- poster-1.jpg
+video-poster-2-balcony-nets-film.jpg           <- poster-2.jpg
+video-poster-3-finished-work-film.jpg          <- poster-3.jpg
+work-balcony-net-01.jpg                        <- work-2.jpg
+work-balcony-net-02.jpg                        <- work-3.jpg
+work-balcony-net-03.jpg                        <- work-5.jpg
+work-balcony-net-04.jpg                        <- work-6.jpg
+work-balcony-net-05.jpg                        <- work-8.jpg
+work-balcony-net-06.jpg                        <- work-13.jpg
+work-balcony-net-07.jpg                        <- work-16.jpg
+work-balcony-net-08.jpg                        <- work-17.jpg
+work-mosquito-net-01.jpg                       <- work-1.jpg
+work-mosquito-net-02.jpg                       <- work-4.jpg
+work-mosquito-net-03.jpg                       <- work-7.jpg
+work-mosquito-net-04.jpg                       <- work-9.jpg
+work-mosquito-net-05.jpg                       <- work-10.jpg
+work-mosquito-net-06.jpg                       <- work-11.jpg
+work-mosquito-net-07.jpg                       <- work-12.jpg
+work-mosquito-net-08.jpg                       <- work-14.jpg
+work-mosquito-net-09.jpg                       <- work-15.jpg

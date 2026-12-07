@@ -1,0 +1,440 @@
+/* =====================================================
+   extra.css  -  small additions for the plain HTML/CSS/JS version
+   (style.css = original design, do not need to edit it)
+   ===================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- header: transparent at the very top, glass after scrolling ---------- */
+.site-header {
+  transition: all .5s;
+}
+
+.site-header.at-top,
+.site-header.menu-open {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding-block: 1rem !important;
+}
+
+#scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: none;
+}
+
+/* ---------- inner pages ---------- */
+.om-spacer {
+  height: 7.5rem;
+}
+
+.om-head {
+  padding-top: 9rem;
+  padding-bottom: 2rem;
+}
+
+.om-head h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  margin-top: 1rem;
+}
+
+.om-head .om-lead {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.om-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  font-size: .8rem;
+  color: var(--muted-foreground);
+}
+
+.om-crumbs a:hover {
+  color: var(--gold);
+}
+
+.om-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+
+.om-split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .om-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.om-cards {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .om-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .om-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.om-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.om-list li {
+  display: flex;
+  gap: .9rem;
+}
+
+.om-list li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-top: .6rem;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.om-list strong {
+  display: block;
+  font-family: var(--font-serif, inherit);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.om-list span {
+  display: block;
+  margin-top: .25rem;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.om-media {
+  position: relative;
+}
+
+.om-media .om-tag {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  font-size: 10px;
+  color: rgb(255 255 255 / .8);
+  background: rgb(0 0 0 / .45);
+  padding: .2rem .5rem;
+  border-radius: 3px;
+}
+
+.om-info {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.om-info dt {
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.om-info dd {
+  margin: .35rem 0 0;
+  color: var(--foreground);
+  line-height: 1.6;
+}
+
+.om-info a:hover {
+  color: var(--gold);
+}
+
+.om-note {
+  margin-top: 2rem;
+  font-size: .85rem;
+  color: var(--muted-foreground);
+}
+
+/* ---------- forms ---------- */
+.om-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.om-form label {
+  display: grid;
+  gap: .4rem;
+  font-size: .8rem;
+  color: var(--muted-foreground);
+}
+
+.om-form input,
+.om-form select,
+.om-form textarea {
+  width: 100%;
+  padding: .75rem .9rem;
+  font: inherit;
+  font-size: .95rem;
+  color: var(--foreground);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.om-form select option {
+  color: #111;
+  background: #fff;
+}
+
+.om-form input:focus,
+.om-form select:focus,
+.om-form textarea:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.om-msg {
+  min-height: 1.2em;
+  font-size: .85rem;
+  color: var(--destructive);
+}
+
+/* ---------- overlays: quote / search / lightbox ---------- */
+.om-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  animation: om-fade .25s ease both;
+}
+
+.om-backdrop {
+  position: absolute;
+  inset: 0;
+  background: oklch(10% .03 265 / .78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.om-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  max-height: calc(100svh - 2rem);
+  overflow: auto;
+  padding: 1.75rem;
+  border-radius: .75rem;
+  background: var(--background);
+}
+
+.om-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--foreground);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.om-close:hover {
+  color: var(--gold);
+}
+
+@keyframes om-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.om-search-input {
+  width: 100%;
+  margin-top: 1rem;
+  padding: .85rem 1rem;
+  font: inherit;
+  color: var(--foreground);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.om-search-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  max-height: 50svh;
+  overflow: auto;
+}
+
+.om-search-list a {
+  display: block;
+  padding: .7rem .5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.om-search-list a:hover {
+  color: var(--gold);
+}
+
+.om-search-list small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: .75rem;
+}
+
+.om-lightbox figure {
+  position: relative;
+  margin: 0;
+  max-width: min(92vw, 1100px);
+}
+
+.om-lightbox img,
+.om-lightbox video {
+  display: block;
+  max-width: 100%;
+  max-height: 80svh;
+  margin: 0 auto;
+  border-radius: .5rem;
+  background: #000;
+}
+
+.om-lightbox figcaption {
+  margin-top: .75rem;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--muted-foreground);
+}
+
+.om-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--foreground);
+  background: oklch(15% .04 265 / .7);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.om-nav:hover {
+  color: var(--gold);
+}
+
+.om-nav.prev {
+  left: .75rem;
+}
+
+.om-nav.next {
+  right: .75rem;
+}
+
+/* ---------- enquiry list ---------- */
+.om-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 .25rem;
+  display: grid;
+  place-items: center;
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--primary-foreground);
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+.om-enq-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.om-enq-item a:hover {
+  color: var(--gold);
+}
+
+.om-enq-item button {
+  color: var(--muted-foreground);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.om-enq-item button:hover {
+  color: var(--destructive);
+}
+
+.om-enq-send {
+  margin-top: 1rem;
+}
+
+:root {
+  --hero-bright: 2.5;
+  /* photo brightness: 1 = original, 1.6 = bahut bright */
+  --hero-dark-left: 62%;
+  /* left (text wali side) ka dark layer */
+  --hero-dark-mid: 32%;
+  /* beech ka dark layer */
+  --hero-dark-right: 0%;
+  /* right ka dark layer */
+}
+
+.reveal-left  { transform: translateX(-60px); }
+.reveal-right { transform: translateX(60px); }
+.reveal-zoom  { transform: scale(.92); }
